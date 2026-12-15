@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Веб-система для работы с математическими операциями</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <h1>Веб-система для работы с математическими операциями</h1>
+
+    <div id="userInfo" class="hidden">
+        <span id="userName"></span>
+        (<span id="userRole"></span>)
+        <button id="logoutBtn" type="button">Выход</button>
+    </div>
+</header>
+
+<main>
+    <section id="authSection" class="hidden">
+        <div class="card narrow">
+            <h2 id="authTitle">Вход</h2>
+
+            <form id="loginForm">
+                <label>
+                    Логин
+                    <input id="loginName" required autocomplete="username">
+                </label>
+
+                <label>
+                    Пароль
+                    <input id="loginPassword" type="password" required autocomplete="current-password">
+                </label>
+
+                <button type="submit">Войти</button>
+            </form>
+
+            <form id="registerForm" class="hidden">
+                <label>
+                    Логин
+                    <input id="registerName" required autocomplete="username">
+                </label>
+
+                <label>
+                    Пароль
+                    <input id="registerPassword" type="password" required autocomplete="new-password">
+                </label>
+
+                <button type="submit">Зарегистрироваться</button>
+            </form>
+
+            <button id="toggleAuthBtn" type="button">Нет аккаунта? Регистрация</button>
+
+            <div id="authMessage" class="error"></div>
+
+            <p class="hint">
+                Тестовые учётные записи:
+                <br>Администратор: <b>admin / Admin123!</b>
+                <br>Пользователь: <b>client / Client123!</b>
+            </p>
+        </div>
+    </section>
+
+    <section id="appSection" class="hidden">
+        <div class="columns">
+            <section class="card">
+                <h2>Калькулятор</h2>
+
+                <label>
+                    Выражение
+                    <input id="expression" placeholder="Например: 2+2*sqrt(9) или log(2;8)" autocomplete="off">
+                </label>
+
+                <label class="inline">
+                    <input id="useDegrees" type="checkbox">
+                    Тригонометрия в градусах
+                </label>
+
+                <div class="row">
+                    <button id="calculateBtn" type="button">Вычислить</button>
+                    <button id="clearBtn" type="button">C</button>
+                    <button id="backspaceBtn" type="button">⌫</button>
+                    <button id="resetBtn" type="button">Сброс</button>
+                </div>
+
+                <div id="result" class="result"></div>
+                <div id="calcError" class="error"></div>
+
+                <h3>Каталог операций</h3>
+
+                <label>
+                    Категория
+                    <select id="categorySelect"></select>
+                </label>
+
+                <ul id="operationsList"></ul>
+
+                <h3>История результатов</h3>
+                <button id="clearHistoryBtn" type="button">Очистить историю</button>
+                <ul id="historyList"></ul>
+            </section>
+
+            <section class="card hidden" id="adminSection">
+                <h2>Администрирование</h2>
+
+                <h3>Категории операций</h3>
+
+                <form id="addCategoryForm" class="row">
+                    <input id="newCategoryName" placeholder="Новая категория" required>
+                    <button type="submit">Добавить категорию</button>
+                </form>
+
+                <ul id="adminCategories"></ul>
+
+                <h3>Операции</h3>
+
+                <form id="addOperationForm" class="stack">
+                    <label>
+                        Категория
+                        <select id="operationCategorySelect"></select>
+                    </label>
+
+                    <label>
+                        Название операции
+                        <input id="newOperationName" placeholder="Например: sqrt, Сложение, log10" required>
+                    </label>
+
+                    <label>
+                        URL изображения (необязательно)
+                        <input id="newOperationImage" placeholder="https://...">
+                    </label>
+
+                    <button type="submit">Добавить операцию</button>
+                </form>
+
+                <ul id="adminOperations"></ul>
+            </section>
+        </div>
+    </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
